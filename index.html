@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Thumby" />
-  <meta name="theme-color" content="#FFF4F8" />
-  <title>Thumby ✨ — Comic Thumbnail &amp; Page Layout Studio</title>
+  <meta name="apple-mobile-web-app-title" content="Thumbthumb" />
+  <meta name="theme-color" content="#FF8FB1" />
+  <title>Thumbthumb ✨ — Comic Thumbnail Studio</title>
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="./manifest.json" />
@@ -176,7 +176,7 @@
             <path d="M9.5 10 L10.7 13.3 L14 14.5 L10.7 15.7 L9.5 19 L8.3 15.7 L5 14.5 L8.3 13.3 Z" fill="#FF7EB6"/>
           </svg>
         </div>
-        <span class="font-display font-bold text-lg text-thumby-cocoa tracking-tight whitespace-nowrap">Thumby ✨</span>
+        <span class="font-display font-bold text-lg text-thumby-cocoa tracking-tight whitespace-nowrap">Thumbthumb ✨</span>
       </div>
 
       <!-- Bookshelf Button -->
@@ -282,6 +282,18 @@
         4 pages • 4n ✓
       </div>
 
+      <div class="h-5 w-0.5 bg-thumby-border rounded-full shrink-0"></div>
+
+      <!-- Search Your Script Notes -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative flex items-center">
+          <input id="bookSearchInput" type="text" placeholder="🔍 Search script notes…" aria-label="Search script notes"
+            class="pl-3 pr-7 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold text-thumby-cocoa focus:outline-none focus:border-thumby-pink w-44 sm:w-52" />
+          <button id="btnClearSearch" class="hidden absolute right-2 text-thumby-plum hover:text-thumby-cocoa font-bold text-xs px-1" title="Clear search">✕</button>
+        </div>
+        <span id="bookSearchCount" class="hidden px-2.5 py-1 rounded-full bg-thumby-softPink border border-thumby-pink/50 text-[11px] font-bold text-thumby-cocoa whitespace-nowrap"></span>
+      </div>
+
       <div class="flex-1"></div>
 
       <!-- Grid Zoom Slider -->
@@ -309,9 +321,14 @@
 
       <div class="flex items-center gap-1 shrink-0">
         <button id="btnPrevPage" class="touch-target btn-squish px-2.5 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold" title="Previous Page (PageUp)">◀</button>
-        <span id="editorPageLabel" class="px-3 py-1.5 rounded-full bg-thumby-bg border border-thumby-border text-xs font-bold text-thumby-cocoa whitespace-nowrap">Page 1</span>
+        <select id="editorPageJump" aria-label="Quick Page Jump" class="touch-target px-3 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold text-thumby-cocoa focus:outline-none focus:border-thumby-pink max-w-[175px]"></select>
         <button id="btnNextPage" class="touch-target btn-squish px-2.5 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold" title="Next Page (PageDown)">▶</button>
       </div>
+
+      <!-- Split Spread Button (visible only when editing a spread) -->
+      <button id="btnEditorSplitSpread" class="hidden touch-target btn-squish px-3 py-1.5 rounded-full bg-thumby-softLav border-2 border-thumby-lavender text-xs font-bold text-thumby-cocoa whitespace-nowrap shrink-0" title="Split this double-page spread back into two single pages">
+        ✂️ Split → 2 Pages
+      </button>
 
       <div class="h-6 w-0.5 bg-thumby-border rounded-full shrink-0"></div>
 
@@ -343,6 +360,11 @@
       <!-- Script Sidebar Toggle -->
       <button id="btnToggleScript" class="touch-target btn-squish px-3 py-1.5 rounded-full bg-thumby-butter/80 border-2 border-[#F2C94C] text-xs font-bold text-thumby-cocoa whitespace-nowrap shrink-0" title="Open Page Script &amp; Beat Notes">
         📝 Script
+      </button>
+
+      <!-- 1-Tap Share Current Page -->
+      <button id="btnShareCurrentPage" class="touch-target btn-squish px-3 py-1.5 rounded-full bg-thumby-softPink border-2 border-thumby-pink/60 text-xs font-bold text-thumby-cocoa whitespace-nowrap shrink-0" title="Share or save this page as a crisp PNG">
+        📤 Share Page
       </button>
 
       <button id="btnEditorReader" class="touch-target btn-squish px-3 py-1.5 rounded-full bg-thumby-lavender text-white text-xs font-semibold shadow-sm whitespace-nowrap shrink-0">
@@ -487,7 +509,7 @@
     <div class="bg-white border-2 border-thumby-border rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-rosyLg overflow-hidden">
       <div class="px-5 py-3.5 border-b-2 border-thumby-border bg-thumby-bg/70 flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-base font-bold text-thumby-cocoa">📚 Thumby Bookshelf</h2>
+          <h2 class="text-base font-bold text-thumby-cocoa">📚 Thumbthumb Bookshelf</h2>
           <p class="text-[11px] font-semibold text-thumby-plum">All comics stored fast as binary Blobs on this device</p>
         </div>
         <div class="flex items-center gap-2">
@@ -584,21 +606,21 @@
             <input id="exportIncludeCovers" type="checkbox" checked class="accent-[#FF7EB6]" /> Include Cover Slots
           </label>
           <button id="btnDoExportPdf" class="w-full touch-target btn-squish py-2.5 rounded-full bg-thumby-pink text-white font-bold shadow-sm">
-            Download thumby-comic.pdf
+            Download thumbthumb-comic.pdf
           </button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <button id="btnDoExportZip" class="touch-target btn-squish py-3 px-3 rounded-2xl bg-thumby-lavender text-white font-bold shadow-sm">
-            🖼️ PNG ZIP<br/><span class="text-[10px] font-normal opacity-90">thumby-pages.zip</span>
+            🖼️ PNG ZIP<br/><span class="text-[10px] font-normal opacity-90">thumbthumb-pages.zip</span>
           </button>
           <button id="btnDoExportContact" class="touch-target btn-squish py-3 px-3 rounded-2xl bg-thumby-peach text-thumby-cocoa font-bold shadow-sm">
-            🗂️ Contact Sheet<br/><span class="text-[10px] font-normal opacity-80">thumby-contact-sheet.png</span>
+            🗂️ Contact Sheet<br/><span class="text-[10px] font-normal opacity-80">thumbthumb-contact-sheet.png</span>
           </button>
         </div>
 
         <button id="btnDoDownloadBackup" class="w-full touch-target btn-squish py-2.5 rounded-full bg-thumby-softMint border-2 border-thumby-mint text-thumby-cocoa font-bold">
-          💾 Download Project Backup (thumby-project.json)
+          💾 Download Project Backup (thumbthumb-project.json)
         </button>
       </div>
     </div>
@@ -633,7 +655,7 @@
     <div class="bg-white border-2 border-thumby-border rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-rosyLg overflow-hidden">
       <div class="px-5 py-3.5 border-b-2 border-thumby-border bg-thumby-bg/70 flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-base font-bold text-thumby-cocoa">⌨️ Thumby Shortcuts (Clip Studio Paint) &amp; iPad Gestures</h2>
+          <h2 class="text-base font-bold text-thumby-cocoa">⌨️ Thumbthumb Shortcuts (Clip Studio Paint) &amp; iPad Gestures</h2>
           <p class="text-[11px] font-semibold text-thumby-plum">Hold any tool key (&gt;250ms) for temporary switch • Works with Ctrl &amp; Cmd</p>
         </div>
         <button id="btnCloseShortcuts" class="touch-target btn-squish rounded-full bg-white border-2 border-thumby-border text-thumby-cocoa text-xl leading-none flex items-center justify-center">&times;</button>
@@ -691,6 +713,15 @@
   <input id="imgFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" />
   <input id="jsonFileInput" type="file" accept="application/json,.json" class="hidden" />
 
+  <!-- New Version Ready Refresh Banner (wired to sw.js) -->
+  <div id="updateBanner" class="hidden fixed bottom-5 right-5 left-5 sm:left-auto z-[75] bg-white border-2 border-thumby-pink rounded-3xl px-4 py-3 shadow-rosyLg flex items-center justify-between gap-3 max-w-md">
+    <div class="text-xs font-bold text-thumby-cocoa">✨ New version of Thumbthumb is ready!</div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnApplyUpdate" class="touch-target btn-squish px-3.5 py-1.5 rounded-full bg-thumby-pink text-white text-xs font-bold shadow-sm whitespace-nowrap">Tap to Reload &amp; Update</button>
+      <button id="btnDismissUpdate" class="touch-target btn-squish w-9 h-9 rounded-full bg-thumby-bg border border-thumby-border text-xs font-bold text-thumby-plum flex items-center justify-center" title="Dismiss">✕</button>
+    </div>
+  </div>
+
   <!-- Floating Toast -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-2.5 rounded-full bg-thumby-cocoa text-white text-xs font-bold shadow-rosyLg pointer-events-none"></div>
 
@@ -698,10 +729,51 @@
   (() => {
     'use strict';
 
-    // ==================== 1. PWA SERVICE WORKER & PDF.JS WORKER ====================
-    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
-      try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {}
+    // ==================== 1. PWA SERVICE WORKER, UPDATE BANNER & PDF.JS WORKER ====================
+    let waitingWorker = null;
+    let swRefreshing = false;
+
+    function showUpdateBanner(worker) {
+      waitingWorker = worker;
+      const banner = document.getElementById('updateBanner');
+      if (banner) banner.classList.remove('hidden');
     }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg.waiting) showUpdateBanner(reg.waiting);
+          reg.addEventListener('updatefound', () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner(installing);
+              }
+            });
+          });
+        }).catch(() => {});
+      });
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
+    }
+
+    document.getElementById('btnDismissUpdate').onclick = () => {
+      document.getElementById('updateBanner').classList.add('hidden');
+    };
+    document.getElementById('btnApplyUpdate').onclick = async () => {
+      await flushAutosaveNow();
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        window.location.reload();
+      }
+    };
+
     if (navigator.storage && navigator.storage.persist) {
       try { navigator.storage.persist().catch(() => {}); } catch (e) {}
     }
@@ -985,6 +1057,7 @@
     // Book View Drag State
     let draggedPageId = null;
     let touchDragGhost = null;
+    let bookSearchQuery = '';
 
     // Reader Mode State
     let readerSpreads = [];
@@ -1102,6 +1175,12 @@
     }
 
     // ==================== 6. AUTOSAVE, BACKUP NUDGE & WAKE LOCK ====================
+    async function flushAutosaveNow() {
+      clearTimeout(autosaveTimer);
+      autosaveTimer = null;
+      if (project) await idbPut('projects', project);
+    }
+
     function markProjectEdited() {
       if (!project) return;
       project.updatedAt = Date.now();
@@ -1438,6 +1517,23 @@
       updatePrintCountBadge(totalInteriorPages);
       grid.innerHTML = '';
 
+      const q = (bookSearchQuery || '').trim().toLowerCase();
+      let matchCount = 0;
+
+      const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const getMatchSnippet = (p) => {
+        if (!q) return null;
+        const combined = `${p.note || ''}\n${p.script || ''}`;
+        const idx = combined.toLowerCase().indexOf(q);
+        if (idx < 0) return null;
+        const start = Math.max(0, idx - 22);
+        const end = Math.min(combined.length, idx + q.length + 34);
+        const raw = (start > 0 ? '…' : '') + combined.slice(start, end) + (end < combined.length ? '…' : '');
+        const safe = escapeHtml(raw);
+        const safeQ = escapeHtml(bookSearchQuery.trim()).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark class="bg-thumby-butter text-thumby-cocoa px-0.5 rounded">$1</mark>');
+      };
+
       groups.forEach(group => {
         const pairEl = document.createElement('div');
         pairEl.className = 'flex items-start gap-1.5';
@@ -1486,9 +1582,12 @@
           const isSpread = p.type === 'spread';
           const w = isSpread ? cardW * 2 + 6 : cardW;
           const st = STATUS_OPTIONS.find(s => s.id === p.status) || STATUS_OPTIONS[0];
+          const snippetHtml = getMatchSnippet(p);
+          if (snippetHtml) matchCount++;
 
           const card = document.createElement('div');
-          card.className = `page-card bg-white rounded-2xl border-2 ${st.border} shadow-rosy flex flex-col overflow-hidden`;
+          const searchDim = q && !snippetHtml ? 'opacity-30' : (snippetHtml ? 'ring-2 ring-thumby-pink' : '');
+          card.className = `page-card bg-white rounded-2xl border-2 ${st.border} shadow-rosy flex flex-col overflow-hidden ${searchDim}`;
           card.style.width = `${w}px`;
           card.dataset.pageId = p.id;
           if (!isCover) card.draggable = true;
@@ -1570,9 +1669,18 @@
           noteInput.onchange = () => { pushMetaUndo('Scene Note'); p.note = noteInput.value; };
           footer.appendChild(noteInput);
 
+          if (snippetHtml) {
+            const snip = document.createElement('div');
+            snip.className = 'px-2 py-1 rounded-xl bg-thumby-softPink/70 border border-thumby-pink/40 text-[10px] font-semibold text-thumby-cocoa cursor-pointer leading-snug';
+            snip.innerHTML = snippetHtml;
+            snip.title = 'Tap to open page in Editor';
+            snip.onclick = () => openEditor(p.id);
+            footer.appendChild(snip);
+          }
+
           if (!isCover) {
             const actions = document.createElement('div');
-            actions.className = 'flex items-center justify-between gap-1 pt-0.5';
+            actions.className = 'flex items-center justify-between gap-1 pt-0.5 flex-wrap';
             const mkBtn = (txt, title, fn, cls = 'bg-thumby-bg text-thumby-cocoa') => {
               const b = document.createElement('button');
               b.className = `btn-squish px-2 py-1.5 rounded-full border border-thumby-border font-bold text-[10px] ${cls}`;
@@ -1600,12 +1708,16 @@
               project.pages.splice(slot.index + 1, 0, copy);
               renderBookGrid();
             }));
-            actions.appendChild(mkBtn(isSpread ? '1P' : '2P', isSpread ? 'Convert to Single' : 'Convert to Spread', async () => {
-              pushMetaUndo('Toggle Spread');
-              p.type = isSpread ? 'single' : 'spread';
-              await regenerateThumbnail(p);
-              renderBookGrid();
-            }));
+            if (isSpread) {
+              actions.appendChild(mkBtn('✂️ Split', 'Split Spread into 2 Single Pages', () => splitSpreadToTwoPages(p.id), 'bg-thumby-softLav border-thumby-lavender text-thumby-cocoa'));
+            } else {
+              actions.appendChild(mkBtn('2P', 'Convert to Double-Page Spread', async () => {
+                pushMetaUndo('Convert to Spread');
+                p.type = 'spread';
+                await regenerateThumbnail(p);
+                renderBookGrid();
+              }));
+            }
             actions.appendChild(mkBtn('🗑', 'Delete Page', async () => {
               if (project.pages.length <= 1) { showToast('Keep at least 1 interior page'); return; }
               const ok = await showConfirm('Delete Page?', `Delete Page ${slot.label}? You can Undo this.`);
@@ -1645,6 +1757,97 @@
         });
         grid.appendChild(pairEl);
       });
+
+      const countEl = document.getElementById('bookSearchCount');
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (q) {
+        countEl.textContent = `${matchCount} matching ${matchCount === 1 ? 'page' : 'pages'}`;
+        countEl.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        countEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    async function splitSpreadToTwoPages(pageId) {
+      const idx = project.pages.findIndex(x => x.id === pageId);
+      if (idx < 0) return;
+      const spread = project.pages[idx];
+      if (spread.type !== 'spread') return;
+
+      pushMetaUndo('Split Spread');
+      const { w, h } = getPageDimensions(spread);
+      const halfW = Math.round(w / 2);
+
+      const leftPage = createBlankPage('single');
+      const rightPage = createBlankPage('single');
+      leftPage.status = spread.status;
+      rightPage.status = spread.status;
+      leftPage.bgOpacity = spread.bgOpacity ?? 100;
+      rightPage.bgOpacity = spread.bgOpacity ?? 100;
+
+      // Split script notes at "---" if present, otherwise keep on left page
+      const scriptParts = (spread.script || '').split(/\n?---\n?/);
+      leftPage.script = (scriptParts[0] || '').trim();
+      rightPage.script = scriptParts.length > 1 ? scriptParts.slice(1).join('\n---\n').trim() : '';
+      leftPage.note = spread.note || '';
+      rightPage.note = '';
+
+      // Non-destructively split background crop horizontally
+      if (spread.hasBg) {
+        const bgBlob = await getPageBlob(project.id, spread.id, 'bg');
+        if (bgBlob) {
+          const c = spread.crop || { x: 0, y: 0, w: 1, h: 1 };
+          leftPage.hasBg = true;
+          rightPage.hasBg = true;
+          leftPage.crop = { x: c.x, y: c.y, w: c.w / 2, h: c.h };
+          rightPage.crop = { x: c.x + c.w / 2, y: c.y, w: c.w / 2, h: c.h };
+          await setPageBlob(project.id, leftPage.id, 'bg', bgBlob);
+          await setPageBlob(project.id, rightPage.id, 'bg', bgBlob);
+        }
+      }
+
+      // Split sketch layer canvas horizontally into left & right Blobs
+      if (spread.hasSketch) {
+        const skBlob = await getPageBlob(project.id, spread.id, 'sketch');
+        const skImg = await blobToImage(skBlob);
+        if (skImg) {
+          const lc = document.createElement('canvas'); lc.width = halfW; lc.height = h;
+          lc.getContext('2d').drawImage(skImg, 0, 0, halfW, h, 0, 0, halfW, h);
+          const rc = document.createElement('canvas'); rc.width = halfW; rc.height = h;
+          rc.getContext('2d').drawImage(skImg, halfW, 0, halfW, h, 0, 0, halfW, h);
+          leftPage.hasSketch = true;
+          rightPage.hasSketch = true;
+          await setPageBlob(project.id, leftPage.id, 'sketch', await canvasToBlob(lc, 'image/png'));
+          await setPageBlob(project.id, rightPage.id, 'sketch', await canvasToBlob(rc, 'image/png'));
+        }
+      }
+
+      // Redistribute panels & balloons by horizontal center
+      for (const obj of (spread.objects || [])) {
+        const copy = JSON.parse(JSON.stringify(obj));
+        copy.id = uid('obj_');
+        const cx = copy.kind === 'panel_line' ? (copy.x + copy.x2) / 2 : (copy.x + copy.w / 2);
+        if (cx < halfW) {
+          leftPage.objects.push(copy);
+        } else {
+          copy.x -= halfW;
+          if (copy.kind === 'panel_line') copy.x2 -= halfW;
+          rightPage.objects.push(copy);
+        }
+      }
+
+      project.pages.splice(idx, 1, leftPage, rightPage);
+      await Promise.all([regenerateThumbnail(leftPage), regenerateThumbnail(rightPage)]);
+      await idbPut('projects', project);
+
+      if (currentView === 'editor' && activePageId === spread.id) {
+        await loadPageIntoEditor(leftPage.id, true);
+      } else {
+        renderBookGrid();
+      }
+      showToast('✂️ Split spread into 2 single pages');
     }
 
     function moveInteriorPageBy(pageId, delta) {
@@ -1887,8 +2090,7 @@
       const [bgImg, sketchImg] = await Promise.all([blobToImage(bgBlob), blobToImage(sketchBlob)]);
       if (bgImg) bgCtx.drawImage(bgImg, 0, 0, w, h);
       if (sketchImg) sketchCtx.drawImage(sketchImg, 0, 0, w, h);
-
-      // Update labels & script sidebar
+      // Update labels, Quick Page Jump bar & script sidebar
       let label = page.coverRole ? `Cover (${page.coverRole})` : 'Page 1';
       if (!page.coverRole) {
         const iIdx = project.pages.findIndex(x => x.id === pageId);
@@ -1896,7 +2098,8 @@
         for (let i = 0; i < iIdx; i++) num += project.pages[i].type === 'spread' ? 2 : 1;
         label = page.type === 'spread' ? `Spread ${num}–${num + 1}` : `Page ${num}`;
       }
-      document.getElementById('editorPageLabel').textContent = label;
+      updateEditorPageJump();
+      document.getElementById('btnEditorSplitSpread').classList.toggle('hidden', page.type !== 'spread');
       document.getElementById('scriptPageLabel').textContent = label;
       document.getElementById('scriptSceneNoteInput').value = page.note || '';
       document.getElementById('scriptTextarea').value = page.script || '';
@@ -1908,6 +2111,69 @@
       if (fit) fitPageToViewport();
       renderToolOptions();
       renderEditor();
+    }
+
+    function updateEditorPageJump() {
+      const sel = document.getElementById('editorPageJump');
+      if (!sel || !project) return;
+      const all = getAllEditablePages();
+      sel.innerHTML = '';
+      let num = 1;
+      for (const p of all) {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        const st = STATUS_OPTIONS.find(s => s.id === p.status);
+        const emoji = st && st.id !== 'none' ? st.label.split(' ')[0] + ' ' : '';
+        let lbl = p.coverRole ? `Cover (${p.coverRole})` : (p.type === 'spread' ? `Spread ${num}–${num + 1}` : `Page ${num}`);
+        if (!p.coverRole) num += p.type === 'spread' ? 2 : 1;
+        const noteSnip = (p.note || '').trim();
+        opt.textContent = `${emoji}${lbl}${noteSnip ? ' • ' + noteSnip.slice(0, 18) : ''}`;
+        if (p.id === activePageId) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    async function shareCurrentPage() {
+      const page = findPageById(activePageId);
+      if (!page) return;
+      if (floatingPatch) await commitFloatingPatch();
+      showToast('📤 Preparing page PNG…');
+      const { w, h } = getPageDimensions(page);
+      const full = document.createElement('canvas');
+      full.width = w; full.height = h;
+      const ctx = full.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      if (page.hasBg) {
+        ctx.save();
+        ctx.globalAlpha = (page.bgOpacity ?? 100) / 100;
+        ctx.drawImage(bgCanvas, 0, 0, w, h);
+        ctx.restore();
+      }
+      if (showSketchLayer) ctx.drawImage(sketchCanvas, 0, 0, w, h);
+      drawObjectsOnCtx(ctx, page.objects || []);
+
+      const c = page.crop || { x: 0, y: 0, w: 1, h: 1 };
+      const sx = Math.round(c.x * w), sy = Math.round(c.y * h);
+      const sw = Math.max(1, Math.round(c.w * w)), sh = Math.max(1, Math.round(c.h * h));
+      const out = document.createElement('canvas');
+      out.width = sw; out.height = sh;
+      out.getContext('2d').drawImage(full, sx, sy, sw, sh, 0, 0, sw, sh);
+
+      const blob = await canvasToBlob(out, 'image/png');
+      const safeName = `${(project.title || 'thumbthumb').replace(/[^a-z0-9-_]+/gi, '-').toLowerCase()}-page.png`;
+      const file = new File([blob], safeName, { type: 'image/png' });
+
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({ files: [file], title: `${project.title} — Thumbthumb` });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      downloadBlob(blob, safeName);
+      showToast('📤 Downloaded current page PNG');
     }
 
     async function persistActiveLayerBlob(layer) {
@@ -3300,7 +3566,7 @@
         }
       }
       const payload = { version: 2, project, blobs: blobMap };
-      downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), 'thumby-project.json');
+      downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), 'thumbthumb-project.json');
       project.lastBackupAt = Date.now();
       project.editsSinceBackup = 0;
       await idbPut('projects', project);
@@ -3367,7 +3633,7 @@
       const { jsPDF } = window.jspdf;
       const layout = document.querySelector('input[name="pdfExportLayout"]:checked').value;
       const incCovers = document.getElementById('exportIncludeCovers').checked;
-      showToast('📄 Generating thumby-comic.pdf…');
+      showToast('📄 Generating thumbthumb-comic.pdf…');
       let pdf = null;
       if (layout === 'single') {
         const pages = getExportPageList(incCovers);
@@ -3394,12 +3660,12 @@
           for (const c of canvases) { pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', x, 0, c.width, c.height); x += c.width; }
         }
       }
-      if (pdf) pdf.save('thumby-comic.pdf');
+      if (pdf) pdf.save('thumbthumb-comic.pdf');
       document.getElementById('exportModal').classList.add('hidden');
     };
 
     document.getElementById('btnDoExportZip').onclick = async () => {
-      showToast('🖼️ Building thumby-pages.zip…');
+      showToast('🖼️ Building thumbthumb-pages.zip…');
       const zip = new JSZip();
       const pages = getExportPageList(document.getElementById('exportIncludeCovers').checked);
       for (let i = 0; i < pages.length; i++) {
@@ -3407,12 +3673,12 @@
         const name = pages[i].coverRole ? `${pages[i].coverRole}.png` : `page-${String(i + 1).padStart(3, '0')}.png`;
         zip.file(name, c.toDataURL('image/png').split(',')[1], { base64: true });
       }
-      downloadBlob(await zip.generateAsync({ type: 'blob' }), 'thumby-pages.zip');
+      downloadBlob(await zip.generateAsync({ type: 'blob' }), 'thumbthumb-pages.zip');
       document.getElementById('exportModal').classList.add('hidden');
     };
 
     document.getElementById('btnDoExportContact').onclick = async () => {
-      showToast('🗂️ Building thumby-contact-sheet.png…');
+      showToast('🗂️ Building thumbthumb-contact-sheet.png…');
       const pages = getExportPageList(document.getElementById('exportIncludeCovers').checked);
       const cellW = 260, cellH = 380, pad = 28, cols = 4;
       const rows = Math.ceil(pages.length / cols) + 1;
@@ -3422,7 +3688,7 @@
       const ctx = sheet.getContext('2d');
       ctx.fillStyle = '#FFF4F8'; ctx.fillRect(0, 0, sheet.width, sheet.height);
       ctx.fillStyle = '#593746'; ctx.font = '700 28px Fredoka, sans-serif';
-      ctx.fillText(`${project.title} — Thumby Contact Sheet`, pad, 44);
+      ctx.fillText(`${project.title} — Thumbthumb Contact Sheet`, pad, 44);
       let col = 0, row = 0, pNum = 1;
       for (const p of pages) {
         const span = p.type === 'spread' ? 2 : 1;
@@ -3439,7 +3705,7 @@
         if (!p.coverRole) pNum += span;
         col += span;
       }
-      sheet.toBlob(b => downloadBlob(b, 'thumby-contact-sheet.png'));
+      sheet.toBlob(b => downloadBlob(b, 'thumbthumb-contact-sheet.png'));
       document.getElementById('exportModal').classList.add('hidden');
     };
 
@@ -3464,6 +3730,24 @@
     document.getElementById('btnStartLeft').onclick = () => { pushMetaUndo('Start Left'); project.settings.startOnRight = false; syncTopControlsFromProject(); renderBookGrid(); };
     document.getElementById('toggleCovers').onchange = (e) => { pushMetaUndo('Toggle Covers'); project.coversEnabled = e.target.checked; renderBookGrid(); };
     document.getElementById('gridZoomSlider').oninput = () => renderBookGrid();
+
+    // Book View Script Notes Search
+    document.getElementById('bookSearchInput').oninput = (e) => {
+      bookSearchQuery = e.target.value;
+      renderBookGrid();
+    };
+    document.getElementById('bookSearchInput').onkeydown = (e) => {
+      if (e.key === 'Enter' && bookSearchQuery.trim()) {
+        const q = bookSearchQuery.trim().toLowerCase();
+        const first = getAllEditablePages().find(p => (`${p.note || ''}\n${p.script || ''}`).toLowerCase().includes(q));
+        if (first) openEditor(first.id);
+      }
+    };
+    document.getElementById('btnClearSearch').onclick = () => {
+      bookSearchQuery = '';
+      document.getElementById('bookSearchInput').value = '';
+      renderBookGrid();
+    };
 
     document.getElementById('selectPagePreset').onchange = (e) => {
       pushMetaUndo('Format');
@@ -3501,6 +3785,12 @@
       const idx = all.findIndex(p => p.id === activePageId);
       if (idx >= 0 && idx < all.length - 1) await loadPageIntoEditor(all[idx + 1].id, true);
     };
+    document.getElementById('editorPageJump').onchange = async (e) => {
+      if (floatingPatch) await commitFloatingPatch();
+      await loadPageIntoEditor(e.target.value, true);
+    };
+    document.getElementById('btnEditorSplitSpread').onclick = () => splitSpreadToTwoPages(activePageId);
+    document.getElementById('btnShareCurrentPage').onclick = shareCurrentPage;
 
     document.getElementById('btnZoomIn').onclick = () => zoomAtPoint(1.2);
     document.getElementById('btnZoomOut').onclick = () => zoomAtPoint(0.8);
