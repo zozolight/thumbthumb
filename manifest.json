@@ -1,6 +1,6 @@
 {
-  "name": "Thumby — Comic Thumbnail Studio",
-  "short_name": "Thumby",
+  "name": "Thumbthumb — Comic Thumbnail Studio",
+  "short_name": "Thumbthumb",
   "description": "Offline comic thumbnailing and page layout studio for iPad and desktop.",
   "start_url": "./",
   "scope": "./",
