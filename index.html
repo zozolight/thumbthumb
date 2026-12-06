@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Thumbthumb" />
-  <meta name="theme-color" content="#FF8FB1" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Thumbthumb ✨ — Comic Thumbnail Studio</title>
 
   <!-- PWA Manifest -->
@@ -74,6 +74,7 @@
 
     html, body {
       height: 100%;
+      height: 100dvh;
       width: 100%;
       margin: 0;
       padding: 0;
@@ -91,7 +92,7 @@
       font-family: 'Fredoka', ui-rounded, system-ui, sans-serif;
     }
 
-    .safe-top { padding-top: max(0.5rem, var(--sat)); }
+    .safe-top { padding-top: calc(var(--sat) + 0.5rem); }
     .safe-bottom { padding-bottom: max(0.5rem, var(--sab)); }
     .safe-left { padding-left: max(0.5rem, var(--sal)); }
     .safe-right { padding-right: max(0.5rem, var(--sar)); }
@@ -165,7 +166,7 @@
   <!-- ==================== VIEW 1: BOOK VIEW (FACING-PAGE GRID) ==================== -->
   <div id="bookView" class="flex flex-col h-full w-full">
     <!-- Top Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b-2 border-thumby-border px-3 py-2 safe-top safe-left safe-right flex items-center gap-2 shrink-0 z-20 shadow-rosy scroll-x-touch">
+    <header class="bg-white border-b-2 border-thumby-border px-3 py-2 safe-top safe-left safe-right flex items-center gap-2 shrink-0 z-20 shadow-rosy scroll-x-touch">
       <!-- Brand Logo -->
       <div class="flex items-center gap-2 shrink-0 pr-1">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF7EB6] to-[#FFB997] flex items-center justify-center shadow-sm border-2 border-white">
@@ -238,7 +239,7 @@
     </header>
 
     <!-- Sub-toolbar: Pagination, Covers, Page Size, Print Tracker, Grid Zoom -->
-    <div class="bg-white/85 backdrop-blur-sm border-b border-thumby-border px-3 py-2 safe-left safe-right flex items-center gap-3 text-xs shrink-0 scroll-x-touch">
+    <div class="bg-white border-b border-thumby-border px-3 py-2 safe-left safe-right flex items-center gap-3 text-xs shrink-0 scroll-x-touch">
       <!-- Start Page 1 Left/Right -->
       <div class="flex items-center gap-1.5 shrink-0">
         <span class="font-bold text-thumby-plum">Page 1:</span>
@@ -314,14 +315,14 @@
   <!-- ==================== VIEW 2: PAGE EDITOR ==================== -->
   <div id="editorView" class="hidden flex-col h-full w-full">
     <!-- Editor Top Bar -->
-    <header id="editorHeader" class="bg-white/95 backdrop-blur-md border-b-2 border-thumby-border px-3 py-2 safe-top safe-left safe-right flex items-center gap-2 shrink-0 z-20 shadow-rosy scroll-x-touch">
+    <header id="editorHeader" class="bg-white border-b-2 border-thumby-border px-3 py-2 safe-top safe-left safe-right flex items-center gap-2 shrink-0 z-20 shadow-rosy scroll-x-touch">
       <button id="btnBackToGrid" class="touch-target btn-squish px-3.5 py-1.5 rounded-full bg-thumby-softPink border-2 border-thumby-pink/50 text-xs font-bold text-thumby-cocoa whitespace-nowrap shrink-0">
         ← Book View
       </button>
 
       <div class="flex items-center gap-1 shrink-0">
         <button id="btnPrevPage" class="touch-target btn-squish px-2.5 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold" title="Previous Page (PageUp)">◀</button>
-        <select id="editorPageJump" aria-label="Quick Page Jump" class="touch-target px-3 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold text-thumby-cocoa focus:outline-none focus:border-thumby-pink max-w-[175px]"></select>
+        <select id="editorPageJump" aria-label="Quick Page Jump" class="touch-target shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold text-thumby-cocoa focus:outline-none focus:border-thumby-pink max-w-[175px]"></select>
         <button id="btnNextPage" class="touch-target btn-squish px-2.5 py-1.5 rounded-full bg-thumby-bg border-2 border-thumby-border text-xs font-bold" title="Next Page (PageDown)">▶</button>
       </div>
 
@@ -377,7 +378,7 @@
     </header>
 
     <!-- Dynamic Context Tool Options Bar + BG Opacity & Sketch Visibility -->
-    <div id="toolOptionsBarWrap" class="bg-white/90 border-b border-thumby-border px-3.5 py-1.5 safe-left safe-right flex items-center gap-3 text-xs shrink-0 min-h-[54px] scroll-x-touch">
+    <div id="toolOptionsBarWrap" class="bg-white border-b border-thumby-border px-3.5 py-1.5 safe-left safe-right flex items-center gap-3 text-xs shrink-0 min-h-[54px] scroll-x-touch">
       <div id="toolOptionsBar" class="flex items-center gap-2.5 shrink-0"></div>
       <div class="flex-1"></div>
       <div class="h-5 w-0.5 bg-thumby-border rounded-full shrink-0"></div>
@@ -539,12 +540,37 @@
 
   <!-- ==================== MODAL 2: IMPORT PDF & INTERACTIVE CROP ==================== -->
   <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-[#593746]/45 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-white border-2 border-thumby-border rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-rosyLg overflow-hidden">
+    <div class="bg-white border-2 border-thumby-border rounded-3xl max-w-4xl w-full h-[92dvh] max-h-[92dvh] flex flex-col shadow-rosyLg overflow-hidden">
       <div class="px-5 py-3 border-b-2 border-thumby-border bg-thumby-bg/70 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-base font-bold text-thumby-cocoa">📄 Import PDF &amp; Interactive Crop</h2>
           <p id="pdfFileNameLabel" class="text-[11px] font-semibold text-thumby-plum">Align crop box non-destructively before importing</p>
         </div>
+        <button id="btnClosePdfModal" class="touch-target btn-squish rounded-full bg-white border-2 border-thumby-border text-thumby-cocoa text-xl leading-none flex items-center justify-center">&times;</button>
+      </div>
+
+      <!-- Crop Preset Pills & Options -->
+      <div class="px-4 py-2.5 border-b border-thumby-border bg-white flex flex-wrap items-center gap-2 text-xs shrink-0">
+        <div id="pdfPresetPills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="h-5 w-0.5 bg-thumby-border rounded-full"></div>
+        <label class="flex items-center gap-1 font-bold cursor-pointer"><input id="pdfSpreadRatio" type="checkbox" class="accent-[#FF7EB6]" /> 2× Spread</label>
+        <label class="flex items-center gap-1 font-bold cursor-pointer"><input id="pdfLockRatio" type="checkbox" class="accent-[#FF7EB6]" /> Lock Ratio</label>
+        <label class="flex items-center gap-1 font-bold cursor-pointer"><input id="pdfShowGuides" type="checkbox" checked class="accent-[#FF7EB6]" /> Trim/Safe Guides</label>
+        <button id="btnPdfCenterCrop" class="btn-squish px-3 py-1 rounded-full bg-thumby-softLav border border-thumby-lavender font-bold text-thumby-cocoa">🎯 Center Crop</button>
+        <button id="btnPdfAutoMargins" class="btn-squish px-3 py-1 rounded-full bg-thumby-softMint border border-thumby-mint font-bold text-thumby-cocoa">✨ Auto-Detect Margins</button>
+        <div class="h-5 w-0.5 bg-thumby-border rounded-full"></div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnPdfZoomOut" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Zoom Out">−</button>
+          <span id="pdfZoomLabel" class="w-11 text-center font-bold text-thumby-plum">100%</span>
+          <button id="btnPdfZoomIn" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Zoom In">+</button>
+          <button id="btnPdfZoomFit" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Fit to Screen">Fit</button>
+        </div>
+      </div>
+
+      <!-- Canvas Preview -->
+      <div id="pdfCropStage" class="flex-1 min-h-0 overflow-auto flex items-center justify-center p-4 bg-[#F8E9F0]">
+        <canvas id="pdfCropCanvas" class="rounded-xl shadow-md bg-white shrink-0 block"></canvas>
+      </div>
         <button id="btnClosePdfModal" class="touch-target btn-squish rounded-full bg-white border-2 border-thumby-border text-thumby-cocoa text-xl leading-none flex items-center justify-center">&times;</button>
       </div>
 
@@ -1028,6 +1054,7 @@
     let activePointers = new Map();
     let activeDrawPointerId = null;
     let isPinching = false;
+    let pinchEngaged = false;
     let pinchStartDist = 0;
     let pinchStartAngle = 0;
     let pinchStartZoom = 1;
@@ -1295,7 +1322,10 @@
     }
 
     async function doUndo(toast = false) {
-      if (!undoStack.length) return;
+      if (!undoStack.length) {
+        if (toast) showToast('Nothing to undo');
+        return;
+      }
       const action = undoStack.pop();
       if (action.kind === 'meta') {
         redoStack.push({ kind: 'meta', label: action.label, before: cloneMeta() });
@@ -1325,7 +1355,10 @@
     }
 
     async function doRedo(toast = false) {
-      if (!redoStack.length) return;
+      if (!redoStack.length) {
+        if (toast) showToast('Nothing to redo');
+        return;
+      }
       const action = redoStack.pop();
       if (action.kind === 'meta') {
         undoStack.push({ kind: 'meta', label: action.label, before: cloneMeta() });
@@ -1543,7 +1576,7 @@
             const sp = document.createElement('div');
             sp.style.width = `${cardW}px`;
             sp.style.height = `${thumbH}px`;
-            sp.className = 'rounded-2xl border-2 border-dashed border-thumby-border/60 bg-white/35 flex items-center justify-center text-[11px] font-bold text-thumby-plum/50';
+            sp.className = 'shrink-0 rounded-2xl border-2 border-dashed border-thumby-border/60 bg-white/35 flex items-center justify-center text-[11px] font-bold text-thumby-plum/50';
             sp.textContent = 'Blank Side';
             pairEl.appendChild(sp);
             return;
@@ -1553,7 +1586,7 @@
             const gh = document.createElement('div');
             gh.style.width = `${cardW}px`;
             gh.style.minHeight = `${thumbH + 74}px`;
-            gh.className = 'ghost-slot rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition';
+            gh.className = 'shrink-0 ghost-slot rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition';
             gh.innerHTML = `
               <div class="w-11 h-11 rounded-full bg-thumby-pink text-white flex items-center justify-center text-xl font-bold shadow-sm">+</div>
               <div class="text-xs font-bold text-thumby-cocoa">Ghost Page</div>
@@ -1587,7 +1620,7 @@
 
           const card = document.createElement('div');
           const searchDim = q && !snippetHtml ? 'opacity-30' : (snippetHtml ? 'ring-2 ring-thumby-pink' : '');
-          card.className = `page-card bg-white rounded-2xl border-2 ${st.border} shadow-rosy flex flex-col overflow-hidden ${searchDim}`;
+          card.className = `shrink-0 page-card bg-white rounded-2xl border-2 ${st.border} shadow-rosy flex flex-col overflow-hidden ${searchDim}`;
           card.style.width = `${w}px`;
           card.dataset.pageId = p.id;
           if (!isCover) card.draggable = true;
@@ -1599,18 +1632,22 @@
           thumbWrap.onclick = () => openEditor(p.id);
 
           const imgEl = document.createElement('img');
-          imgEl.className = 'w-full h-full object-contain bg-white block pointer-events-none';
-          imgEl.alt = `Page ${slot.label}`;
+          imgEl.className = 'hidden w-full h-full object-contain bg-white pointer-events-none';
+          imgEl.alt = '';
           thumbWrap.appendChild(imgEl);
           getPageBlobUrl(project.id, p.id, 'thumb').then(async url => {
-            if (url) imgEl.src = url;
-            else if (p.hasBg || p.hasSketch || (p.objects && p.objects.length)) {
-              imgEl.src = await regenerateThumbnail(p);
+            let finalUrl = url;
+            if (!finalUrl && (p.hasBg || p.hasSketch || (p.objects && p.objects.length))) {
+              finalUrl = await regenerateThumbnail(p);
+            }
+            if (finalUrl) {
+              imgEl.src = finalUrl;
+              imgEl.classList.remove('hidden');
             }
           });
 
           const badge = document.createElement('div');
-          badge.className = `absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm ${isCover ? 'bg-thumby-lavender text-white' : 'bg-thumby-cocoa/85 text-white'}`;
+          badge.className = `absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm whitespace-nowrap leading-none pointer-events-none z-10 max-w-[calc(100%-3.25rem)] truncate ${isCover ? 'bg-thumby-lavender text-white' : 'bg-thumby-cocoa/85 text-white'}`;
           badge.textContent = isSpread ? `Spread ${slot.label}` : (isCover ? slot.label : `P.${slot.label}`);
           thumbWrap.appendChild(badge);
 
@@ -2191,12 +2228,12 @@
     }
 
     function fitPageToViewport() {
+    function fitPageToViewport(pad = 44) {
       const page = findPageById(activePageId);
       if (!page) return;
       const { w, h } = getPageDimensions(page);
       const rect = editorCanvas.getBoundingClientRect();
-      const pad = 44;
-      zoom = Math.max(0.2, Math.min((rect.width - pad) / w, (rect.height - pad) / h, 1.5));
+      zoom = Math.max(0.1, Math.min((rect.width - pad) / w, (rect.height - pad) / h, 1.5));
       viewRotation = 0;
       panX = rect.width / 2;
       panY = rect.height / 2;
@@ -2502,6 +2539,11 @@
 
         bar.innerHTML = `
           <span class="font-bold text-thumby-pink font-display shrink-0">📐 Crop</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="optCropZoomOut" class="btn-squish px-2 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Zoom Out">−</button>
+            <button id="optCropZoomFit" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Fit Page">Fit</button>
+            <button id="optCropZoomIn" class="btn-squish px-2 py-1 rounded-full bg-thumby-bg border border-thumby-border font-bold" title="Zoom In">+</button>
+          </div>
           <div class="flex items-center gap-1 shrink-0">${pills}</div>
           <label class="flex items-center gap-1 font-bold shrink-0 cursor-pointer"><input id="optCropSpread" type="checkbox" ${cropSpreadRatio ? 'checked' : ''} class="accent-[#FF7EB6]" /> 2×</label>
           <label class="flex items-center gap-1 font-bold shrink-0 cursor-pointer"><input id="optCropLock" type="checkbox" ${cropLockRatio ? 'checked' : ''} class="accent-[#FF7EB6]" /> Lock</label>
@@ -2511,6 +2553,9 @@
           <button id="optCropAllSpread" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-softLav border border-thumby-lavender font-bold shrink-0">All Spreads</button>
           <button id="optCropReset" class="btn-squish px-2.5 py-1 rounded-full bg-thumby-softPink border border-thumby-border font-bold shrink-0">Reset</button>
         `;
+        document.getElementById('optCropZoomOut').onclick = () => zoomAtPoint(0.8);
+        document.getElementById('optCropZoomFit').onclick = () => fitPageToViewport(72);
+        document.getElementById('optCropZoomIn').onclick = () => zoomAtPoint(1.25);
         bar.querySelectorAll('.preset-pill').forEach(btn => {
           btn.onclick = () => {
             cropActivePreset = btn.dataset.preset;
@@ -2618,6 +2663,7 @@
       document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
       const cc = document.getElementById('canvasContainer');
       cc.style.cursor = tool === 'pan' || tool === 'rotate' ? 'grab' : (tool === 'zoom' ? 'zoom-in' : (tool === 'select_obj' ? 'default' : 'crosshair'));
+      if (tool === 'crop') fitPageToViewport(72);
       renderToolOptions();
       renderEditor();
     }
@@ -2633,7 +2679,7 @@
       const rect = editorCanvas.getBoundingClientRect();
       const mx = clientX !== undefined ? clientX - rect.left : rect.width / 2;
       const my = clientY !== undefined ? clientY - rect.top : rect.height / 2;
-      const newZoom = Math.max(0.2, Math.min(4.5, zoom * factor));
+      const newZoom = Math.max(0.1, Math.min(4.5, zoom * factor));
       panX = mx - (mx - panX) * (newZoom / zoom);
       panY = my - (my - panY) * (newZoom / zoom);
       zoom = newZoom;
@@ -2886,21 +2932,18 @@
       if (strokePoints.length === 1) sketchCtx.lineTo(strokePoints[0].x + 0.1, strokePoints[0].y + 0.1);
       sketchCtx.stroke();
       sketchCtx.restore();
-
-      const afterPatch = sketchCtx.getImageData(bx, by, bw, bh);
-      pushUndoAction({ kind: 'patch', pageId: page.id, layer: 'sketch', x: bx, y: by, beforePatch, afterPatch });
-
-      const rect = strokeOverlayCanvas.getBoundingClientRect();
-      soCtx.clearRect(0, 0, rect.width, rect.height);
-      strokeLayer = null;
-      strokePoints = [];
-      strokeBBox = null;
-      renderEditor();
-      await persistActiveLayerBlob('sketch');
-    }
+    // Prevent iPadOS Safari from hijacking multi-finger taps/pinches
+    editorCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length >= 2) e.preventDefault();
+    }, { passive: false });
+    editorCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length >= 2) e.preventDefault();
+    }, { passive: false });
+    editorCanvas.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    editorCanvas.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
 
     editorCanvas.addEventListener('pointerdown', async (e) => {
-      if (e.pointerType === 'touch' && (e.width > 30 || e.height > 30)) return;
+      if (e.pointerType === 'touch' && (e.width > 65 || e.height > 65)) return;
       if (e.pointerType === 'pen' && !pencilOnlyMode) {
         pencilOnlyMode = true;
         updatePencilModeUI();
@@ -2908,13 +2951,15 @@
       }
 
       editorCanvas.setPointerCapture(e.pointerId);
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+      activePointers.set(e.pointerId, { startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, type: e.pointerType });
 
       // 2-Finger Pinch-Zoom, Pan & Smooth Canvas Rotation + 2/3-Finger Tap Undo/Redo
       if (activePointers.size >= 2 && e.pointerType === 'touch') {
         activeDrawPointerId = null;
         strokeLayer = null;
         strokePoints = [];
+        strokeBBox = null;
+        dragMode = null;
         const rect = strokeOverlayCanvas.getBoundingClientRect();
         soCtx.clearRect(0, 0, rect.width, rect.height);
 
@@ -2923,6 +2968,7 @@
           multiTapStartTime = performance.now();
           multiTapMoved = false;
           isPinching = true;
+          pinchEngaged = false;
           const pts = [...activePointers.values()];
           pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
           pinchStartAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
@@ -3065,19 +3111,25 @@
     editorCanvas.addEventListener('pointermove', (e) => {
       if (activePointers.has(e.pointerId)) {
         const prev = activePointers.get(e.pointerId);
-        if (Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > 8) multiTapMoved = true;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+        if (Math.hypot(e.clientX - prev.startX, e.clientY - prev.startY) > 28) multiTapMoved = true;
+        activePointers.set(e.pointerId, { ...prev, x: e.clientX, y: e.clientY });
       }
 
-      // Simultaneous 2-Finger Pinch-Zoom, Pan, AND Smooth Canvas Rotation
+      // Simultaneous 2-Finger Pinch-Zoom, Pan, AND Smooth Canvas Rotation (with tap deadzone)
       if (isPinching && activePointers.size >= 2) {
         const pts = [...activePointers.values()];
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        if (!pinchEngaged) {
+          const moved0 = Math.hypot(pts[0].x - pts[0].startX, pts[0].y - pts[0].startY);
+          const moved1 = Math.hypot(pts[1].x - pts[1].startX, pts[1].y - pts[1].startY);
+          if (Math.abs(dist - pinchStartDist) <= 12 && moved0 <= 12 && moved1 <= 12) return;
+          pinchEngaged = true;
+        }
         const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
         const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
         const rect = editorCanvas.getBoundingClientRect();
 
-        const newZoom = Math.max(0.2, Math.min(4.5, pinchStartZoom * (dist / Math.max(1, pinchStartDist))));
+        const newZoom = Math.max(0.1, Math.min(4.5, pinchStartZoom * (dist / Math.max(1, pinchStartDist))));
         const dRot = angle - pinchStartAngle;
         viewRotation = pinchStartRot + dRot;
 
@@ -3213,10 +3265,20 @@
 
       if (activePointers.size === 0 && multiTapMaxPointers >= 2) {
         const dur = performance.now() - multiTapStartTime;
-        if (!multiTapMoved && dur < 320) {
+        if (!multiTapMoved && dur < 420) {
           if (multiTapMaxPointers === 2) await doUndo(true);
           else if (multiTapMaxPointers >= 3) await doRedo(true);
         }
+        multiTapMaxPointers = 0;
+        multiTapMoved = false;
+        isPinching = false;
+        pinchEngaged = false;
+        return;
+      }
+      if (activePointers.size < 2) {
+        isPinching = false;
+        pinchEngaged = false;
+      }
         multiTapMaxPointers = 0;
         isPinching = false;
         return;
@@ -3272,6 +3334,28 @@
       dragMode = null;
     });
 
+    editorCanvas.addEventListener('pointercancel', (e) => {
+      activePointers.delete(e.pointerId);
+      if (activeDrawPointerId === e.pointerId) {
+        activeDrawPointerId = null;
+        strokeLayer = null;
+        strokePoints = [];
+        strokeBBox = null;
+        dragMode = null;
+        const rect = strokeOverlayCanvas.getBoundingClientRect();
+        soCtx.clearRect(0, 0, rect.width, rect.height);
+      }
+      if (activePointers.size === 0) {
+        multiTapMaxPointers = 0;
+        multiTapMoved = false;
+        isPinching = false;
+        pinchEngaged = false;
+      } else if (activePointers.size < 2) {
+        isPinching = false;
+        pinchEngaged = false;
+      }
+    });
+
     editorCanvas.addEventListener('dblclick', () => {
       if (activeTool === 'rotate') { viewRotation = 0; updateZoomAndRotLabels(); renderEditor(); }
       else if (activeTool === 'select_obj' && selectedObjId) editSelectedObjectText();
@@ -3290,6 +3374,7 @@
     let pdfCropEven = { x: 0, y: 0, w: 1, h: 1 };
     let pdfPreviewImgCanvas = document.createElement('canvas');
     let pdfPresetActive = 'free';
+    let pdfZoomFactor = 1.0;
     let pdfDragMode = null;
     let pdfDragStart = null;
 
@@ -3326,45 +3411,42 @@
     }
 
     function applyRatioToPdfCrop() {
-      let targetRatio = (project.settings.pageWidth || 6.625) / (project.settings.pageHeight || 10.25);
-      if (pdfPresetActive !== 'match' && FORMAT_PRESETS[pdfPresetActive]) targetRatio = FORMAT_PRESETS[pdfPresetActive].w / FORMAT_PRESETS[pdfPresetActive].h;
-      if (document.getElementById('pdfSpreadRatio').checked) targetRatio *= 2;
-      const w = pdfPreviewImgCanvas.width || 1, h = pdfPreviewImgCanvas.height || 1;
-      const pageRatio = w / h;
-      let cw = 0.9, ch = 0.9;
-      if (targetRatio > pageRatio) { cw = 0.92; ch = (cw * pageRatio) / targetRatio; }
-      else { ch = 0.92; cw = (ch * targetRatio) / pageRatio; }
-      setActivePdfCrop({ x: (1 - cw) / 2, y: (1 - ch) / 2, w: cw, h: ch });
-    }
-
-    async function renderPdfPreviewPage(num) {
-      if (!pdfDoc) return;
-      pdfCurPage = num;
-      document.getElementById('pdfPageCounter').textContent = `Page ${num} / ${pdfDoc.numPages}`;
-      const page = await pdfDoc.getPage(num);
-      const vp = page.getViewport({ scale: 1.2 });
-      pdfPreviewImgCanvas.width = vp.width; pdfPreviewImgCanvas.height = vp.height;
-      await page.render({ canvasContext: pdfPreviewImgCanvas.getContext('2d'), viewport: vp }).promise;
-      drawPdfCropOverlay();
+    function updatePdfCropCanvasSize() {
+      const stage = document.getElementById('pdfCropStage');
+      const c = document.getElementById('pdfCropCanvas');
+      const w = pdfPreviewImgCanvas.width || 1;
+      const h = pdfPreviewImgCanvas.height || 1;
+      const stageW = Math.max(120, stage.clientWidth || 320);
+      const stageH = Math.max(120, stage.clientHeight || 320);
+      const fitScale = Math.min((stageW - 32) / w, (stageH - 32) / h, 1);
+      const displayScale = fitScale * pdfZoomFactor;
+      c.style.width = `${Math.max(40, Math.round(w * displayScale))}px`;
+      c.style.height = `${Math.max(40, Math.round(h * displayScale))}px`;
+      const lbl = document.getElementById('pdfZoomLabel');
+      if (lbl) lbl.textContent = `${Math.round(pdfZoomFactor * 100)}%`;
     }
 
     function drawPdfCropOverlay() {
       const c = document.getElementById('pdfCropCanvas');
       const w = pdfPreviewImgCanvas.width, h = pdfPreviewImgCanvas.height;
       c.width = w; c.height = h;
+      updatePdfCropCanvasSize();
       const ctx = c.getContext('2d');
       ctx.drawImage(pdfPreviewImgCanvas, 0, 0);
 
       const cr = getActivePdfCrop();
       const cx = cr.x * w, cy = cr.y * h, cw = cr.w * w, ch = cr.h * h;
+      const rect = c.getBoundingClientRect();
+      const invScale = rect.width > 0 ? (w / rect.width) : 1;
+      const handleR = Math.max(10, Math.min(36, 12 * invScale));
 
       ctx.fillStyle = 'rgba(89, 55, 70, 0.42)';
       ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(cx, cy, cw, ch); ctx.fill('evenodd');
 
       // Subtle center crosshairs
       ctx.strokeStyle = 'rgba(201, 167, 255, 0.8)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = Math.max(1.5, 2 * invScale);
+      ctx.setLineDash([6 * invScale, 6 * invScale]);
       ctx.beginPath();
       ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
       ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
@@ -3372,34 +3454,37 @@
 
       ctx.setLineDash([]);
       ctx.strokeStyle = '#FF7EB6';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = Math.max(2, 3 * invScale);
       ctx.strokeRect(cx, cy, cw, ch);
 
       if (document.getElementById('pdfShowGuides').checked) {
         ctx.strokeStyle = '#9CE8C8';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = Math.max(1.5, 2 * invScale);
+        ctx.setLineDash([8 * invScale, 6 * invScale]);
         ctx.strokeRect(cx + cw * 0.06, cy + ch * 0.06, cw * 0.88, ch * 0.88);
         ctx.setLineDash([]);
       }
 
       getCropHandles(cx, cy, cw, ch).forEach(hPt => {
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FF7EB6'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(hPt.x, hPt.y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FF7EB6'; ctx.lineWidth = Math.max(2, 3 * invScale);
+        ctx.beginPath(); ctx.arc(hPt.x, hPt.y, handleR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       });
     }
 
     const pdfCropCanvas = document.getElementById('pdfCropCanvas');
     pdfCropCanvas.addEventListener('pointerdown', (e) => {
       const rect = pdfCropCanvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (pdfCropCanvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (pdfCropCanvas.height / rect.height);
+      const scaleX = pdfCropCanvas.width / Math.max(1, rect.width);
+      const scaleY = pdfCropCanvas.height / Math.max(1, rect.height);
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
       const cr = getActivePdfCrop();
       const cx = cr.x * pdfCropCanvas.width, cy = cr.y * pdfCropCanvas.height;
       const cw = cr.w * pdfCropCanvas.width, ch = cr.h * pdfCropCanvas.height;
+      const hitR = 28 * scaleX;
 
       for (const hPt of getCropHandles(cx, cy, cw, ch)) {
-        if (Math.hypot(x - hPt.x, y - hPt.y) < 28) {
+        if (Math.hypot(x - hPt.x, y - hPt.y) < hitR) {
           pdfDragMode = hPt.id; pdfDragStart = { crop: { ...cr }, x, y };
           pdfCropCanvas.setPointerCapture(e.pointerId); return;
         }
@@ -3470,6 +3555,9 @@
 
     document.getElementById('btnPdfPrev').onclick = () => { if (pdfCurPage > 1) renderPdfPreviewPage(pdfCurPage - 1); };
     document.getElementById('btnPdfNext').onclick = () => { if (pdfDoc && pdfCurPage < pdfDoc.numPages) renderPdfPreviewPage(pdfCurPage + 1); };
+    document.getElementById('btnPdfZoomOut').onclick = () => { pdfZoomFactor = Math.max(0.3, +(pdfZoomFactor - 0.15).toFixed(2)); drawPdfCropOverlay(); };
+    document.getElementById('btnPdfZoomIn').onclick = () => { pdfZoomFactor = Math.min(2.5, +(pdfZoomFactor + 0.15).toFixed(2)); drawPdfCropOverlay(); };
+    document.getElementById('btnPdfZoomFit').onclick = () => { pdfZoomFactor = 1.0; drawPdfCropOverlay(); };
     document.getElementById('pdfCropMode').onchange = () => drawPdfCropOverlay();
     document.getElementById('pdfShowGuides').onchange = () => drawPdfCropOverlay();
     document.getElementById('pdfSpreadRatio').onchange = () => { if (pdfPresetActive !== 'free') applyRatioToPdfCrop(); drawPdfCropOverlay(); };
@@ -3857,6 +3945,7 @@
         pdfCropOdd = { x: 0, y: 0, w: 1, h: 1 };
         pdfCropEven = { x: 0, y: 0, w: 1, h: 1 };
         pdfPresetActive = 'free';
+        pdfZoomFactor = 1.0;
         renderPdfPresetPills();
         document.getElementById('pdfModal').classList.remove('hidden');
         await renderPdfPreviewPage(1);
@@ -4005,6 +4094,7 @@
 
     window.addEventListener('resize', () => {
       if (currentView === 'editor') { resizeEditorCanvas(); renderEditor(); }
+      if (!document.getElementById('pdfModal').classList.contains('hidden')) { drawPdfCropOverlay(); }
     });
 
     // ==================== 20. INITIALIZATION ====================
